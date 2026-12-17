@@ -57,6 +57,15 @@ again after saving a new comp version. The files are also in `fusion-studio/`.
 
 ## Install in DaVinci Resolve
 
+### macOS
+
+1. Download `CVTMagicMaskBoost-Resolve-<version>.pkg` from the latest
+   [Release](https://github.com/creativevideotips/cvt-magic-mask-boost/releases/latest).
+2. Run it and restart DaVinci Resolve. It installs for the current user and
+   removes older versions of these Setups, including the retired 6K one.
+
+### Windows and Linux, or by hand
+
 1. Download the zip from the latest
    [Release](https://github.com/creativevideotips/cvt-magic-mask-boost/releases/latest).
 2. Copy the `cvt_MagicMask_<n>_Setup_*.setting` files into the Fusion Macros

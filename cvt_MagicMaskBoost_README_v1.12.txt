@@ -1,4 +1,4 @@
-cvt MagicMask Boost - v1.11
+cvt MagicMask Boost - v1.12
 Created by Chadwick / Creative Video Tips (https://creativevideotips.com). Free to share, not for resale.
 
 Install: copy only the cvt_MagicMask_<n>_Setup files into
@@ -55,3 +55,5 @@ v1.10: the 4K Setups now run from 1 to 60 (v1.08). Nodes and settings unchanged.
 v1.11: adds CVT Magic Mask Boost Fusion Studio (v1.00): the 60 setups for
        Fusion Studio, a command that names their Savers from the comp name,
        and an installer. The Resolve setups are unchanged.
+v1.12: adds a macOS installer for the Resolve setups. It also removes older
+       versions, including the retired 6K setup. No macro files changed.

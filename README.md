@@ -39,7 +39,23 @@ Image -> In (crop box + upscale) -> Magic Mask -> Out (downscale + place back) -
 The 60 rows are numbered so you can use several in one comp. Each Out finds
 its matching In by number, so keep pairs together (In 2 with Out 2).
 
-## Install
+## Fusion Studio
+
+The Setups above are for the Fusion page in DaVinci Resolve. For Fusion Studio
+there is a separate set of the same 60, with its own installer for macOS.
+
+1. Download `CVTMagicMaskBoostFusionStudio-1.00.pkg` from the latest
+   [Release](https://github.com/creativevideotips/cvt-magic-mask-boost/releases/latest),
+   run it and restart Fusion Studio.
+2. Save your comp, then add Setups from
+   **Macros > CVT Magic Mask Boost Fusion Studio**.
+3. Before rendering, run **Script > Comp > cvt_magic_mask_fs_name_savers**.
+
+Each Saver then writes, beside the comp,
+`prerender/<comp>_saver<N>_vNNN/<comp>_saver<N>_vNNN.0000.exr`. Run the command
+again after saving a new comp version. The files are also in `fusion-studio/`.
+
+## Install in DaVinci Resolve
 
 1. Download the zip from the latest
    [Release](https://github.com/creativevideotips/cvt-magic-mask-boost/releases/latest).
@@ -65,7 +81,8 @@ Nothing to set up. Each Saver writes into the current project's Media Storage:
 ## Notes
 
 - Magic Mask (and so these macros) needs DaVinci Resolve Studio.
-- These Setups are for the Fusion page in DaVinci Resolve only, not Fusion Studio.
+- The Resolve Setups work on the Fusion page only; use the Fusion Studio set
+  there.
 - Nodes already in a comp keep their old settings after you update the files.
   Add a fresh Setup to get the new version.
 - The version is in the file name. Version history is in

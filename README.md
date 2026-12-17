@@ -34,10 +34,9 @@ Image -> In (crop box + upscale) -> Magic Mask -> Out (downscale + place back) -
 
 | Setup | Upscales to | Underlay |
 | --- | --- | --- |
-| `cvt_MagicMask_1..5_Setup_4K` | 3840 wide (UHD) | teal |
-| `cvt_MagicMask_6_Setup_6K` | 6144 wide (DCI 6K) | navy, heavier on GPU memory |
+| `cvt_MagicMask_1..60_Setup_4K` | 3840 wide (UHD) | teal |
 
-The six rows are numbered so you can use several in one comp. Each Out finds
+The 60 rows are numbered so you can use several in one comp. Each Out finds
 its matching In by number, so keep pairs together (In 2 with Out 2).
 
 ## Install
@@ -50,7 +49,8 @@ its matching In by number, so keep pairs together (In 2 with Out 2).
    - Windows: `%APPDATA%\Blackmagic Design\DaVinci Resolve\Support\Fusion\Macros\`
    - Linux: `~/.local/share/DaVinciResolve/Fusion/Macros/`
 3. When updating, remove the previous version's files first so the Effects
-   library doesn't list both.
+   library doesn't list both. The earlier 6K setup is retired (number 6 is now a
+   4K setup), so remove `cvt_MagicMask_6_Setup_6K` too if you have it.
 4. Restart DaVinci Resolve.
 
 The files in `parts/` are the In and Out macros on their own. Every Setup

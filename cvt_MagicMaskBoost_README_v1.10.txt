@@ -1,4 +1,4 @@
-cvt MagicMask Boost - v1.08
+cvt MagicMask Boost - v1.10
 Created by Chadwick / Creative Video Tips (https://creativevideotips.com). Free to share, not for resale.
 
 Install: copy only the cvt_MagicMask_<n>_Setup files into
@@ -10,13 +10,11 @@ own copy of both. Keep In/Out here as the source files for editing and for
 building custom chains (copy one into Macros only when you need it).
 
 Files
-- cvt_MagicMaskBoost_In_1..5_v1.00, In_6_v1.01  (not installed) Crop box + upscale (STEP 1). Upscale filter defaults to Lanczos.
-- cvt_MagicMaskBoost_Out_1..6_v1.00  (not installed) Downscale + place back + alpha-only bitmap (STEP 2). Downscale filter defaults to Linear.
-- cvt_MagicMask_1..5_Setup_4K_v1.06 Drops In -> Magic Mask -> Out -> Saver in a row at defaults,
-                                     inside a teal underlay labelled MagicMaskBoost_1..5_4K.
-- cvt_MagicMask_6_Setup_6K_v1.06     The same for pair 6, inside a navy underlay labelled
-                                     MagicMaskBoost_6_6K.
-Pairs 1-5 upscale to 3840 wide (UHD); pair 6 upscales to 6144 wide (6K).
+- cvt_MagicMaskBoost_In_1..5_v1.00, In_6_v1.02  (not installed) Crop box + upscale (STEP 1). Upscale filter defaults to Lanczos.
+- cvt_MagicMaskBoost_Out_1..5_v1.00, Out_6_v1.01  (not installed) Downscale + place back + alpha-only bitmap (STEP 2). Downscale filter defaults to Linear.
+- cvt_MagicMask_1..60_Setup_4K_v1.08 Drops In -> Magic Mask -> Out -> Saver in a row at defaults,
+                                     inside a teal underlay labelled MagicMaskBoost_1..60_4K.
+All setups upscale to 3840 wide (UHD). In/Out source files exist for pairs 1-6.
 
 Notes
 - For the Fusion page in DaVinci Resolve only; not for Fusion Studio.
@@ -51,3 +49,6 @@ v1.07: Setups 1-6 are now v1.05. The Saver writes to ProjectMedia:/VFX/Savers/
        Fusion page in DaVinci Resolve only. Nodes and settings unchanged.
 v1.08: Setups 1-6 are now v1.06. The Saver's DWAB compression level is set to 100
        (it was left at the default of 45). Nothing else changed.
+v1.09: the 4K Setups now run from 1 to 40 (v1.07). The 6K setup is retired:
+       number 6 is now a normal 4K setup, and so are its In/Out sources.
+v1.10: the 4K Setups now run from 1 to 60 (v1.08). Nodes and settings unchanged.

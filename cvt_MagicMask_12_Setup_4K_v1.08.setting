@@ -1,0 +1,358 @@
+-- Saver path starts with ProjectMedia:/VFX/Savers/ (the project's Media Storage). For the Fusion page in DaVinci Resolve only, not Fusion Studio.
+-- cvt_MagicMask_12_Setup_4K_v1.08
+-- Created by Chadwick / Creative Video Tips (https://creativevideotips.com)
+-- Free to share, not for resale.
+-- Drops pair 12 in a row at default values: In -> Magic Mask -> Out -> Saver. Connect your image to the In node.
+-- v1.01: the row now sits in a teal MagicMaskBoost_12 underlay, so it's clear which nodes belong together.
+-- v1.02: the nodes now sit on the underlay's centre line instead of along its top edge.
+-- v1.03: "4K" added to the macro name and the underlay label is now MagicMaskBoost_12_4K, to match the 6K pair 6.
+-- v1.05: Saver now writes to ProjectMedia:/VFX/Savers/ (no Savers: path map entry needed). Fusion page in DaVinci Resolve only. Folder name is now Timeline_Source_TimelineIndex.
+-- v1.06: Saver sets the DWAB compression level to 100 (it was left at the default of 45).
+-- v1.07: the 4K setups now run from 1 to 40; number 6 is 4K (the 6K setup is retired).
+-- v1.08: the 4K setups now run from 1 to 60.
+{
+	Tools = ordered() {
+		cvt_MagicMaskBoost_In_12 = MacroOperator {
+			CtrlWZoom = false,
+			CustomData = {
+				HelpPage = "https://creativevideotips.com",
+				Credit = "Created by Chadwick / Creative Video Tips - creativevideotips.com. Free to share, not for resale.",
+			},
+			Inputs = ordered() {
+				Comments = Input { Value = "Created by Chadwick / Creative Video Tips - creativevideotips.com. Free to share, not for resale.", },
+				MainInput1 = InstanceInput {
+					SourceOp = "CropIn_12",
+					Source = "Input",
+					Name = "Image Input",
+				},
+				CropCenter = InstanceInput {
+					SourceOp = "CropBox_12",
+					Source = "Center",
+					Name = "Crop Box Center",
+					Page = "Crop",
+				},
+				CropWidth = InstanceInput {
+					SourceOp = "CropBox_12",
+					Source = "Width",
+					Name = "Crop Box Width",
+					Page = "Crop",
+					Default = 0.4,
+				},
+				CropHeight = InstanceInput {
+					SourceOp = "CropBox_12",
+					Source = "Height",
+					Name = "Crop Box Height",
+					Page = "Crop",
+					Default = 0.4,
+				},
+				UpscaleWidth = InstanceInput {
+					SourceOp = "UpRes_12",
+					Source = "Width",
+					Name = "Upscale Width (px)",
+					Page = "Crop",
+					Default = 3840,
+				},
+				UpFilterMethod = InstanceInput {
+					SourceOp = "UpRes_12",
+					Source = "FilterMethod",
+					Name = "Upscale Filter Method",
+					Page = "Crop",
+				},
+				UpWindowMethod = InstanceInput {
+					SourceOp = "UpRes_12",
+					Source = "WindowMethod",
+					Name = "Upscale Window Method",
+					Page = "Crop",
+				},
+				CropXOffset = InstanceInput {
+					SourceOp = "CropIn_12",
+					Source = "XOffset",
+					Name = "Crop X Offset (read only)",
+					Page = "Readout",
+				},
+				CropYOffset = InstanceInput {
+					SourceOp = "CropIn_12",
+					Source = "YOffset",
+					Name = "Crop Y Offset (read only)",
+					Page = "Readout",
+				},
+				CropXSize = InstanceInput {
+					SourceOp = "CropIn_12",
+					Source = "XSize",
+					Name = "Crop Width px (read only)",
+					Page = "Readout",
+				},
+				CropYSize = InstanceInput {
+					SourceOp = "CropIn_12",
+					Source = "YSize",
+					Name = "Crop Height px (read only)",
+					Page = "Readout",
+				},
+				FrameWidth = InstanceInput {
+					SourceOp = "FrameProbe_12",
+					Source = "XSize",
+					Name = "Frame Width px (read only)",
+					Page = "Readout",
+				},
+				FrameHeight = InstanceInput {
+					SourceOp = "FrameProbe_12",
+					Source = "YSize",
+					Name = "Frame Height px (read only)",
+					Page = "Readout",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "UpRes_12",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo {
+				Pos = { 0, 0 },
+				Flags = { Expanded = true, AllowPan = false, GridSnap = true, ShowGrid = false, AutoSnap = true, RemoveRouters = false },
+				Size = { 300, 300, 150, 24 },
+				Direction = "Vertical",
+				PipeStyle = "Direct",
+				Scale = 1,
+				Offset = { 0, 0 }
+			},
+			Tools = ordered() {
+				CropBox_12 = RectangleMask {
+					CtrlWShown = false,
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						Solid = Input { Value = 0, },
+						BorderWidth = Input { Value = -0.001, },
+						MaskWidth = Input { Value = 3840, },
+						MaskHeight = Input { Value = 2160, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Center = Input { Value = { 0.5, 0.5 }, },
+						Width = Input { Value = 0.4, },
+						Height = Input { Value = 0.4, },
+					},
+					ViewInfo = OperatorInfo { Pos = { -110, 0 } },
+				},
+				CropIn_12 = Crop {
+					Inputs = {
+						XOffset = Input {
+							Value = 0,
+							Expression = "floor(CropBox_12.Center.X * CropIn_12.Input.OriginalWidth - CropIn_12.XSize / 2 + 0.5)",
+						},
+						YOffset = Input {
+							Value = 0,
+							Expression = "floor(CropBox_12.Center.Y * CropIn_12.Input.OriginalHeight - CropIn_12.YSize / 2 + 0.5)",
+						},
+						XSize = Input {
+							Value = 100,
+							Expression = "floor(CropBox_12.Width * CropIn_12.Input.OriginalWidth + 0.5)",
+						},
+						YSize = Input {
+							Value = 100,
+							Expression = "floor(CropBox_12.Height * CropIn_12.Input.OriginalHeight + 0.5)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 66 } },
+				},
+				FrameProbe_12 = Crop {
+					Inputs = {
+						XSize = Input {
+							Value = 3840,
+							Expression = "CropIn_12.Input.OriginalWidth",
+						},
+						YSize = Input {
+							Value = 2160,
+							Expression = "CropIn_12.Input.OriginalHeight",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 150, 66 } },
+				},
+				UpRes_12 = BetterResize {
+					Inputs = {
+						FilterMethod = Input { Value = 8, },
+						Width = Input { Value = 3840, },
+						Height = Input {
+							Value = 3840,
+							Expression = "floor(UpRes_12.Width * CropIn_12.YSize / CropIn_12.XSize + 0.5)",
+						},
+						KeepAspect = Input { Value = 0, },
+						HiQOnly = Input { Value = 0, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						Input = Input {
+							SourceOp = "CropIn_12",
+							Source = "Output",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 132 } },
+				},
+			},
+		},
+		MagicMask_12 = MagicMask {
+			Inputs = {
+				UseLegacyMagicMask = Input { Value = 0, },
+				Strokes = Input {
+					SourceOp = "MagicMask_12Strokes",
+					Source = "Value",
+				},
+				Input = Input {
+					SourceOp = "UpRes_12",
+					Source = "Output",
+				}
+			},
+			ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+			AlgoVersion = 1,
+		},
+		MagicMask_12Strokes = BezierSpline {
+			SplineColor = { Red = 242, Green = 186, Blue = 59 },
+			CtrlWZoom = false,
+			NameSet = true,
+			KeyFrames = { },
+		},
+		cvt_MagicMaskBoost_Out_12 = MacroOperator {
+			CtrlWZoom = false,
+			CustomData = {
+				HelpPage = "https://creativevideotips.com",
+				Credit = "Created by Chadwick / Creative Video Tips - creativevideotips.com. Free to share, not for resale.",
+			},
+			Inputs = ordered() {
+				Comments = Input { Value = "Created by Chadwick / Creative Video Tips - creativevideotips.com. Free to share, not for resale.", },
+				MainInput1 = InstanceInput {
+					SourceOp = "DownRes_12",
+					Source = "Input",
+					Name = "Magic Mask Input",
+				},
+				DownFilterMethod = InstanceInput {
+					SourceOp = "DownRes_12",
+					Source = "FilterMethod",
+					Name = "Downscale Filter Method",
+					Page = "Resize",
+				},
+				DownWindowMethod = InstanceInput {
+					SourceOp = "DownRes_12",
+					Source = "WindowMethod",
+					Name = "Downscale Window Method",
+					Page = "Resize",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "FinalBitmap_12",
+					Source = "Mask",
+				},
+			},
+			ViewInfo = GroupInfo {
+				Pos = { 220, 0 },
+				Flags = { Expanded = true, AllowPan = false, GridSnap = true, ShowGrid = false, AutoSnap = true, RemoveRouters = false },
+				Size = { 300, 300, 150, 24 },
+				Direction = "Vertical",
+				PipeStyle = "Direct",
+				Scale = 1,
+				Offset = { 0, 0 }
+			},
+			Tools = ordered() {
+				DownRes_12 = BetterResize {
+					Inputs = {
+						Input = Input {
+							SourceOp = "MagicMask_12",
+							Source = "Output",
+						},
+						Width = Input {
+							Value = 100,
+							Expression = "CropIn_12.XSize",
+						},
+						Height = Input {
+							Value = 100,
+							Expression = "CropIn_12.YSize",
+						},
+						KeepAspect = Input { Value = 0, },
+						HiQOnly = Input { Value = 0, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 66 } },
+				},
+				PlaceBack_12 = Crop {
+					Inputs = {
+						XOffset = Input {
+							Value = 0,
+							Expression = "-CropIn_12.XOffset",
+						},
+						YOffset = Input {
+							Value = 0,
+							Expression = "-CropIn_12.YOffset",
+						},
+						XSize = Input {
+							Value = 3840,
+							Expression = "FrameProbe_12.XSize",
+						},
+						YSize = Input {
+							Value = 2160,
+							Expression = "FrameProbe_12.YSize",
+						},
+						Input = Input {
+							SourceOp = "DownRes_12",
+							Source = "Output",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 132 } },
+				},
+				FinalBitmap_12 = BitmapMask {
+					Inputs = {
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
+						PixelAspect = Input { Value = { 1, 1 }, },
+						UseFrameFormatSettings = Input { Value = 1, },
+						ClippingMode = Input { Value = FuID { "None" }, },
+						Channel = Input { Value = FuID { "Alpha" }, },
+						Image = Input {
+							SourceOp = "PlaceBack_12",
+							Source = "Output",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 198 } },
+				},
+			},
+		},
+		Saver_12 = Saver {
+			CtrlWZoom = false,
+			Inputs = {
+				Comments = Input { Value = "Output goes to ProjectMedia:/VFX/Savers/ in the current project. Works on the Fusion page in DaVinci Resolve only (not Fusion Studio). Created by Chadwick / Creative Video Tips - creativevideotips.com. Free to share, not for resale.", },
+				ProcessWhenBlendIs00 = Input { Value = 0, },
+				Clip = Input {
+					Value = Clip {
+						Filename = "ProjectMedia:/VFX/Savers/%{resolve:Timeline Name}_%{resolve:Source Name}_%{resolve:Timeline Index}/%{resolve:Timeline Name}_%{resolve:Source Name}_%{resolve:Timeline Index}_saver12/%{resolve:Timeline Name}_%{resolve:Source Name}_%{resolve:Timeline Index}_saver12..exr",
+						FormatID = "OpenEXRFormat",
+						Length = 0,
+						Saving = true,
+						TrimIn = 0,
+						ExtendFirst = 0,
+						ExtendLast = 0,
+						Loop = 1,
+						AspectMode = 0,
+						Depth = 0,
+						TimeCode = 0,
+						GlobalStart = -2000000000,
+						GlobalEnd = 0
+					},
+				},
+				OutputFormat = Input { Value = FuID { "OpenEXRFormat" }, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				Input = Input {
+					SourceOp = "FinalBitmap_12",
+					Source = "Mask",
+				},
+				["OpenEXRFormat.Depth"] = Input { Value = 1, },
+				["OpenEXRFormat.Compression"] = Input { Value = 9, },
+				["OpenEXRFormat.ZipCompressionLevel"] = Input { Value = 4, },
+				["OpenEXRFormat.DWACompressionLevel"] = Input { Value = 100, }
+			},
+			ViewInfo = OperatorInfo { Pos = { 330, 0 } },
+		},
+		MagicMaskBoost_12_4K = Underlay {
+			Colors = { TileColor = { R = 0, G = 0.596078431372549, B = 0.6 }, },
+			NameSet = true,
+			ViewInfo = UnderlayInfo {
+				Pos = { 165, -19 },
+				Size = { 502, 49.696964263916 },
+			},
+		},
+	}
+}

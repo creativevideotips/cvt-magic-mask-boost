@@ -30,21 +30,21 @@ Image -> In (crop box + upscale) -> Magic Mask -> Out (downscale + place back) -
 2. **Magic Mask:** works on the enlarged crop at stock Resolve settings.
 3. **Out:** scales the mask back down (Linear filter), puts it back where the
    crop came from on a full-size frame, and outputs an alpha-only mask.
-4. **Saver:** writes the result as an EXR sequence.
+4. **Saver:** writes the result as an EXR sequence (DWAA, level 45).
 
 | Setup | Upscales to | Underlay |
 | --- | --- | --- |
-| `cvt_MagicMask_1..60_Setup_4K` | 3840 wide (UHD) | teal |
+| `cvt_MagicMask_1..10_Setup_4K` | 3840 wide (UHD) | teal |
 
-The 60 rows are numbered so you can use several in one comp. Each Out finds
+The 10 rows are numbered so you can use several in one comp. Each Out finds
 its matching In by number, so keep pairs together (In 2 with Out 2).
 
 ## Fusion Studio
 
 The Setups above are for the Fusion page in DaVinci Resolve. For Fusion Studio
-there is a separate set of the same 60, with its own installer for macOS.
+there is a separate set of the same 10, with its own installer for macOS.
 
-1. Download `CVTMagicMaskBoostFusionStudio-1.00.pkg` from the latest
+1. Download `CVTMagicMaskBoostFusionStudio-<version>.pkg` from the latest
    [Release](https://github.com/creativevideotips/cvt-magic-mask-boost/releases/latest),
    run it and restart Fusion Studio.
 2. Save your comp, then add Setups from
@@ -62,7 +62,8 @@ again after saving a new comp version. The files are also in `fusion-studio/`.
 1. Download `CVTMagicMaskBoost-Resolve-<version>.pkg` from the latest
    [Release](https://github.com/creativevideotips/cvt-magic-mask-boost/releases/latest).
 2. Run it and restart DaVinci Resolve. It installs for the current user and
-   removes older versions of these Setups, including the retired 6K one.
+   removes older versions of these Setups, including the retired 6K one and
+   Setups 11 to 60 from earlier releases.
 
 ### Windows and Linux, or by hand
 
